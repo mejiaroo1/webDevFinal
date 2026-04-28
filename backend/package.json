@@ -1,0 +1,29 @@
+{
+  "name": "clinic-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "build:frontend": "npm --prefix ../frontend/clinic-frontend run build",
+    "start:prod": "node -e \"process.env.NODE_ENV='production'; import('./src/index.js')\"",
+    "start:prod:build": "npm run build:frontend && npm run start:prod",
+    "start": "node src/index.js",
+    "db:setup": "node scripts/db-setup.js",
+    "db:seed": "node scripts/seed-demo.js",
+    "lint": "node -e \"console.log('No linter configured yet')\""
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-validator": "^7.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3"
+  }
+}
+
